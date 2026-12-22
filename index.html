@@ -274,7 +274,7 @@
   .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto; }
   @media (max-width: 768px) { .vs-grid { grid-template-columns: 1fr; } }
   .vs-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid var(--border-light); }
-  .vs-card.competitor { opacity: 0.8; }
+  .vs-card.competitor { opacity: 0.85; }
   .vs-card.rendi { border: 2px solid var(--accent-2); box-shadow: 0 20px 40px rgba(233,69,96,0.1); transform: scale(1.02); }
   .vs-title { font-size: 20px; font-weight: 800; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
   .vs-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
@@ -293,6 +293,7 @@
   .trust-icon { font-size: 26px; margin-bottom: 12px; }
   .trust-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark); }
   .trust-card p { font-size: 14px; color: var(--text-dark-muted); line-height: 1.55; }
+  @media (max-width: 900px) { .trust-grid { grid-template-columns: 1fr; } }
 
   /* ============ FAQ ============ */
   .faq-section { background: var(--bg-light); padding: 88px 0; }
@@ -441,7 +442,7 @@
 <nav class="nav">
   <div class="container nav-inner">
     <a href="#" class="nav-logo">
-      <img src="logo.jpg" alt="Rendi Logo">
+      <img src="logo.jpg" alt="Rendi Logo" width="52" height="52">
     </a>
     <div class="nav-links">
       <a href="#demo" class="nav-link">Ver Demo</a>
@@ -760,6 +761,10 @@
     </div>
     <div class="faq-list">
       <details class="faq-item" open>
+        <summary>¿Usar Rendi puede hacer que me baneen de Uber, DiDi o inDrive?</summary>
+        <p>Nadie puede garantizar un riesgo cero porque las políticas y controles de cada plataforma cambian sin aviso. Dicho esto, Rendi está pensada como apoyo pasivo: no inicia sesión en tu cuenta, no altera la app de conductor ni acepta o rechaza viajes por ti. El impacto real más frecuente al usar cualquier filtro es operativo: si rechazas muchas ofertas, tu tasa de aceptación o acceso a ciertos incentivos puede verse afectado según las reglas de cada app.</p>
+      </details>
+      <details class="faq-item">
         <summary>¿Qué pasa cuando terminan los 30 días gratis?</summary>
         <p>Como no pedimos tarjeta para iniciar la prueba, no hay cobros sorpresa. Al día 30 decides si quieres continuar con el plan vigente o dejar de usarla sin penalización.</p>
       </details>
