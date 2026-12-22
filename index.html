@@ -31,6 +31,7 @@
     --card-dark: #1a1a2e;
     --accent: #64ffda;
     --accent-2: #e94560;
+    --accent-warn: #f59e0b;
     --text-light: #ffffff;
     --text-muted: #8892b0;
     --text-soft: #ccd6f6;
@@ -54,7 +55,10 @@
 
   .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
   section { padding: 96px 0; }
-  @media (max-width: 768px) { section { padding: 64px 0; } }
+  @media (max-width: 768px) {
+    section { padding: 64px 0; }
+    body { padding-bottom: 76px; }
+  }
 
   /* ============ NAV ============ */
   .nav {
@@ -149,6 +153,22 @@
   .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-2); margin-bottom: 16px; }
   .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.15; margin-bottom: 16px; }
   .section-sub { font-size: 17px; color: var(--text-soft); line-height: 1.6; }
+  .app-showcase .section-sub, .vs-section .section-sub, .trust-section .section-sub { color: var(--text-dark-muted); }
+
+  .scenario-tabs {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 32px; position: relative; z-index: 2;
+  }
+  .scenario-btn {
+    background: rgba(255,255,255,0.06); color: var(--text-soft);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px;
+    padding: 10px 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s ease; font-family: inherit;
+  }
+  .scenario-btn:hover { background: rgba(255,255,255,0.12); }
+  .scenario-btn.active { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+  .scenario-btn[data-scenario="enganoso"].active { background: var(--accent-warn); border-color: var(--accent-warn); color: #0a0a1a; }
+  .scenario-btn[data-scenario="perdida"].active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
 
   .demo-container {
     display: flex; justify-content: center; position: relative; z-index: 2;
@@ -168,7 +188,8 @@
   .rendi-overlay {
     position: absolute; top: 3%; left: 50%; transform: translateX(-50%); width: 88%;
     background: rgba(10, 10, 26, 0.95); backdrop-filter: blur(4px); border-radius: 12px; padding: 12px 14px;
-    z-index: 10; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff;
+    z-index: 10; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 255, 255, 0.14); color: #fff;
+    transition: border-color 0.25s ease;
   }
   .rendi-overlay-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .rendi-overlay-badge { background: rgba(100, 255, 218, 0.15); color: #64ffda; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 800; letter-spacing: 1px; }
@@ -183,6 +204,41 @@
   .rendi-overlay-actions { display: flex; gap: 8px; }
   .btn-overlay-ignore { flex: 1; background: rgba(233, 69, 96, 0.1); color: #e94560; border: 1px solid #e94560; padding: 6px; border-radius: 6px; font-weight: 800; font-size: 10px; text-align: center; }
   .btn-overlay-accept { flex: 1; background: rgba(100, 255, 218, 0.1); color: #64ffda; border: 1px solid #64ffda; padding: 6px; border-radius: 6px; font-weight: 800; font-size: 10px; text-align: center; }
+
+  /* ============ CALCULADORA INTERACTIVA ============ */
+  .calc-section { background: var(--bg-dark); color: var(--text-light); }
+  .calc-box {
+    max-width: 860px; margin: 0 auto; background: var(--card-dark);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 36px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+  }
+  .calc-form { display: flex; flex-direction: column; gap: 16px; }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .calc-field { display: flex; flex-direction: column; gap: 6px; }
+  .calc-field label { font-size: 12px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+  .calc-field input, .calc-field select {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 15px; font-family: inherit;
+    outline: none; transition: border-color 0.2s;
+  }
+  .calc-field select option { background: #1a1a2e; color: #fff; }
+  .calc-field input:focus, .calc-field select:focus { border-color: var(--accent); }
+  .calc-result {
+    background: linear-gradient(135deg, #0f3460, #16213e);
+    border: 1px solid rgba(100,255,218,0.25); border-radius: 16px; padding: 28px 24px; text-align: center;
+  }
+  .calc-verdict-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    background: rgba(100,255,218,0.15); color: var(--accent);
+  }
+  .calc-net-value { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1.1; margin-bottom: 6px; }
+  .calc-net-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .calc-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 10px; }
+  .calc-breakdown div { display: flex; flex-direction: column; }
+  .calc-breakdown span:first-child { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+  .calc-breakdown span:last-child { font-size: 14px; font-weight: 800; color: #fff; }
+  .calc-note { font-size: 11px; color: var(--text-muted); margin-top: 14px; }
 
   /* ============ CONOCE LA APP (MOCKUPS REALES) ============ */
   .app-showcase { background: var(--bg-light-2); padding: 96px 0; overflow: hidden; }
@@ -227,6 +283,30 @@
   .vs-list li.check::before { content: '✓'; color: #00c853; font-weight: 900; }
   .vs-list li strong { color: var(--text-dark); }
 
+  /* ============ PRIVACIDAD & PERMISOS ============ */
+  .trust-section { background: var(--bg-light-2); padding: 80px 0; }
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .trust-card {
+    background: #fff; border: 1px solid var(--border-light); border-radius: 16px;
+    padding: 28px 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+  }
+  .trust-icon { font-size: 26px; margin-bottom: 12px; }
+  .trust-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark); }
+  .trust-card p { font-size: 14px; color: var(--text-dark-muted); line-height: 1.55; }
+
+  /* ============ FAQ ============ */
+  .faq-section { background: var(--bg-light); padding: 88px 0; }
+  .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item { background: #fff; border: 1px solid var(--border-light); border-radius: 14px; padding: 18px 22px; }
+  .faq-item summary {
+    font-size: 16px; font-weight: 700; color: var(--text-dark); cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; font-size: 22px; font-weight: 700; color: var(--accent-2); flex-shrink: 0; }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p { margin-top: 12px; font-size: 15px; color: var(--text-dark-muted); line-height: 1.6; }
+
   /* ============ TESTIMONIOS ============ */
   .testimonials-section { background: var(--bg-dark); color: var(--text-light); padding: 96px 0; }
   .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -245,11 +325,28 @@
   .offer-title { font-size: clamp(32px, 5vw, 52px); font-weight: 900; letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
   .offer-title span { color: var(--accent); }
   .offer-sub { font-size: 18px; color: var(--text-soft); max-width: 620px; margin: 0 auto 36px; }
+  .ios-note { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
 
   footer { background: var(--bg-dark); color: var(--text-muted); padding: 40px 0; text-align: center; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+  .footer-links a { color: var(--text-soft); font-size: 12px; opacity: 0.85; }
+  .footer-links a:hover { color: var(--accent); }
+  .mobile-sticky-cta {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+    background: rgba(10, 10, 26, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(100,255,218,0.25); padding: 12px 16px;
+  }
+  .mobile-sticky-cta a {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; background: var(--accent); color: var(--bg-dark);
+    font-weight: 900; font-size: 14px; padding: 12px 16px; border-radius: 10px;
+  }
 
   /* ============ AJUSTES PARA ANDROID / MOVIL ============ */
   @media (max-width: 768px) {
+    .calc-box { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .mobile-sticky-cta { display: block; }
     .container { padding-inline: 16px; }
     .nav-inner {
       height: 64px;
@@ -348,8 +445,9 @@
     </a>
     <div class="nav-links">
       <a href="#demo" class="nav-link">Ver Demo</a>
-      <a href="#showcase" class="nav-link">La App</a>
+      <a href="#calculadora" class="nav-link">Calculadora</a>
       <a href="#comparativa" class="nav-link">Por qué Rendi</a>
+      <a href="#faq" class="nav-link">FAQ</a>
       <a href="https://play.google.com/store/apps/details?id=cr.rendi.app&hl=es-419" target="_blank" rel="noopener noreferrer" class="nav-cta">Descargar App</a>
     </div>
   </div>
@@ -371,7 +469,7 @@
               <span>Google Play</span>
             </div>
           </a>
-          <a href="#demo" class="btn-secondary">Ver app en acción</a>
+          <a href="#calculadora" class="btn-secondary">Probar calculadora</a>
         </div>
         <div class="hero-trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 30 días gratis (sin tarjeta)</span>
@@ -399,13 +497,19 @@
   </div>
 </section>
 
-<!-- ============ DEMO INTERACTIVA (UBER FONDO) ============ -->
+<!-- ============ DEMO INTERACTIVA (3 ESCENARIOS) ============ -->
 <section class="interactive-section" id="demo">
   <div class="container">
     <div class="section-header">
       <div class="section-eyebrow">Interactivo y Real</div>
       <h2 class="section-title">Así se ve Rendi sobre la app de Uber</h2>
-      <p class="section-sub">Rendi flota sobre tu aplicación de conductor. Analiza la oferta en tiempo real dejando ver tu pantalla de fondo.</p>
+      <p class="section-sub">Toca cada escenario para ver cómo te ayuda a aceptar los viajes buenos y esquivar los que te queman el carro.</p>
+    </div>
+
+    <div class="scenario-tabs" role="tablist" aria-label="Escenarios de oferta">
+      <button type="button" class="scenario-btn active" data-scenario="rentable">✓ Viaje rentable</button>
+      <button type="button" class="scenario-btn" data-scenario="enganoso">! Viaje engañoso</button>
+      <button type="button" class="scenario-btn" data-scenario="perdida">✕ Pérdida neta</button>
     </div>
 
     <div class="demo-container">
@@ -416,32 +520,32 @@
           <img src="uber-radar.jpg" alt="App de Uber Real" class="uber-background" loading="lazy">
 
           <!-- Overlay de Rendi (Compacto, arriba y flotante) -->
-          <div class="rendi-overlay">
+          <div class="rendi-overlay" id="overlayCard">
             <div class="rendi-overlay-header">
-              <span class="rendi-overlay-badge">RENTABLE</span>
+              <span class="rendi-overlay-badge" id="ovBadge">RENTABLE</span>
               <img src="logo.jpg" alt="Rendi" class="rendi-overlay-logo" width="18" height="18" loading="lazy">
             </div>
 
             <!-- Oferta ₡5,506 - Costo ₡1,246 = Ganancia neta ₡4,260 (77%) -->
-            <div class="rendi-overlay-price">₡4,260</div>
-            <div class="rendi-overlay-label">Ganancia neta estimada (costo: ₡1,246)</div>
+            <div class="rendi-overlay-price" id="ovNet">₡4,260</div>
+            <div class="rendi-overlay-label" id="ovLabel">Ganancia neta estimada (costo: ₡1,246)</div>
 
             <div class="rendi-overlay-metrics">
               <div class="metric-item">
                 <span class="metric-label">Oferta app</span>
-                <span class="metric-value">₡5,506</span>
+                <span class="metric-value" id="ovFare">₡5,506</span>
               </div>
               <div class="metric-item">
                 <span class="metric-label">Distancia</span>
-                <span class="metric-value">18.6 km</span>
+                <span class="metric-value" id="ovKm">18.6 km</span>
               </div>
               <div class="metric-item">
                 <span class="metric-label">Tiempo</span>
-                <span class="metric-value">48 m</span>
+                <span class="metric-value" id="ovMin">48 m</span>
               </div>
             </div>
 
-            <div class="rendi-overlay-margin">Rentabilidad 77% · tu mínimo 30%</div>
+            <div class="rendi-overlay-margin" id="ovMargin">Rentabilidad 77% · tu mínimo 30%</div>
 
             <div class="rendi-overlay-actions">
               <div class="btn-overlay-ignore">IGNORAR</div>
@@ -456,6 +560,57 @@
 </section>
 
 <!-- ============ CONOCE LA APP ============ -->
+<section class="calc-section" id="calculadora">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Pruébalo aquí mismo</div>
+      <h2 class="section-title">Calcula un viaje en 15 segundos</h2>
+      <p class="section-sub">Mete los números de una oferta típica en tu zona y comprueba cuánto te queda realmente en el bolsillo.</p>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="calcFare">Oferta de la app (₡)</label>
+            <input type="number" id="calcFare" value="4200" min="100" step="100">
+          </div>
+          <div class="calc-field">
+            <label for="calcKm">Distancia total (km)</label>
+            <input type="number" id="calcKm" value="14.5" min="0.5" step="0.5">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="calcMin">Tiempo estimado (min)</label>
+            <input type="number" id="calcMin" value="35" min="1" step="1">
+          </div>
+          <div class="calc-field">
+            <label for="calcVehicle">Tipo de vehículo</label>
+            <select id="calcVehicle">
+              <option value="130">Gasolina (~₡130/km)</option>
+              <option value="90">Híbrido (~₡90/km)</option>
+              <option value="55">Eléctrico (~₡55/km)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <span class="calc-verdict-tag" id="calcTag">Rentable</span>
+        <div class="calc-net-value" id="calcNet">₡2,315</div>
+        <div class="calc-net-sub" id="calcSub">Ganancia neta después de costos</div>
+        <div class="calc-breakdown">
+          <div><span>Costo est.</span><span id="calcCost">₡1,885</span></div>
+          <div><span>Margen</span><span id="calcMargin">55%</span></div>
+          <div><span>₡ / hora</span><span id="calcHour">₡3,969</span></div>
+        </div>
+        <p class="calc-note">Estimación referencial. Dentro de Rendi ajustas tu combustible, llantas, aceite, depreciación y marchamo exactos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="app-showcase" id="showcase">
   <div class="container">
     <div class="section-header">
@@ -522,6 +677,34 @@
   </div>
 </section>
 
+<!-- ============ PRIVACIDAD Y PERMISOS ============ -->
+<section class="trust-section" id="privacidad">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Seguridad y transparencia</div>
+      <h2 class="section-title">Cómo funciona el recuadro flotante</h2>
+      <p class="section-sub">Sin trucos ni accesos innecesarios. Tú sigues teniendo el control total de tu teléfono.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">👁️</div>
+        <h3>Solo lee la oferta en pantalla</h3>
+        <p>Rendi detecta el monto, la distancia y el tiempo que aparecen en la oferta para hacer el cálculo al instante. No toca tus contraseñas ni tus cuentas bancarias.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🚫</div>
+        <h3>Sin automatismos prohibidos</h3>
+        <p>No acepta ni rechaza viajes por ti. Solo te muestra la matemática para que <strong>tú</strong> tomes la decisión final con información real.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🔋</div>
+        <h3>Ligera para tu jornada</h3>
+        <p>El cálculo ocurre rápido en segundo plano sin ralentizar tu GPS, música ni la app de conductor durante turnos largos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TESTIMONIOS ============ -->
 <section class="testimonials-section">
   <div class="container">
@@ -568,6 +751,34 @@
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Preguntas frecuentes</div>
+      <h2 class="section-title">Resolvemos tus dudas antes de instalar</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>¿Qué pasa cuando terminan los 30 días gratis?</summary>
+        <p>Como no pedimos tarjeta para iniciar la prueba, no hay cobros sorpresa. Al día 30 decides si quieres continuar con el plan vigente o dejar de usarla sin penalización.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Sirve si mi carro es de gasolina, híbrido o eléctrico?</summary>
+        <p>Sí. Al configurar tu vehículo ingresas tus propios costos por kilómetro (combustible o electricidad, aceite, llantas, mantenimiento, depreciación y marchamo) para que el cálculo sea fiel a tu carro.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Funciona con Uber, DiDi e inDrive al mismo tiempo?</summary>
+        <p>Sí. Rendi flota sobre tus apps de conductor en Android y analiza cada oferta apenas aparece en pantalla, sin importar si trabajas con una o varias plataformas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto tiempo toma configurarla por primera vez?</summary>
+        <p>Alrededor de 3 minutos. Seleccionas tu país, ingresas los datos básicos de tu vehículo y defines tu margen mínimo de rentabilidad.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ============ OFERTA ============ -->
 <section class="offer-section">
   <div class="container">
@@ -590,6 +801,7 @@
       <span>✓ Sin tarjeta</span>
       <span>✓ Cancela cuando quieras</span>
     </div>
+    <p class="ios-note">Disponible actualmente para Android en Google Play.</p>
   </div>
 </section>
 
@@ -598,11 +810,128 @@
   <div class="container">
     <p>© <span id="year"></span> Rendi · Hecho para conductores de Costa Rica 🇨🇷</p>
     <p style="margin-top: 8px; font-size: 12px; opacity: 0.7;">Rendi no está afiliado a Uber, DiDi ni inDrive.</p>
+    <div class="footer-links">
+      <a href="#privacidad">Privacidad y permisos</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <a href="https://play.google.com/store/apps/details?id=cr.rendi.app&hl=es-419" target="_blank" rel="noopener noreferrer">Google Play</a>
+    </div>
   </div>
 </footer>
 
+<!-- ============ STICKY CTA MÓVIL ============ -->
+<div class="mobile-sticky-cta">
+  <a href="https://play.google.com/store/apps/details?id=cr.rendi.app&hl=es-419" target="_blank" rel="noopener noreferrer">
+    Descargar en Google Play · 30 días gratis
+  </a>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const scenarios = {
+    rentable: {
+      badge: 'RENTABLE',
+      badgeBg: 'rgba(100, 255, 218, 0.15)',
+      color: '#64ffda',
+      border: 'rgba(100, 255, 218, 0.4)',
+      net: '₡4,260',
+      label: 'Ganancia neta estimada (costo: ₡1,246)',
+      fare: '₡5,506',
+      km: '18.6 km',
+      min: '48 m',
+      margin: 'Rentabilidad 77% · tu mínimo 30%'
+    },
+    enganoso: {
+      badge: 'ENGAÑOSO',
+      badgeBg: 'rgba(245, 158, 11, 0.18)',
+      color: '#f59e0b',
+      border: 'rgba(245, 158, 11, 0.45)',
+      net: '₡780',
+      label: 'Ganancia neta estimada (costo: ₡3,120)',
+      fare: '₡3,900',
+      km: '24.0 km',
+      min: '52 m',
+      margin: 'Rentabilidad 20% · bajo tu mínimo (30%)'
+    },
+    perdida: {
+      badge: 'PÉRDIDA',
+      badgeBg: 'rgba(233, 69, 96, 0.2)',
+      color: '#e94560',
+      border: 'rgba(233, 69, 96, 0.5)',
+      net: '-₡450',
+      label: 'Pérdida neta estimada (costo: ₡2,350)',
+      fare: '₡1,900',
+      km: '18.1 km',
+      min: '38 m',
+      margin: 'Rentabilidad -24% · ignora este viaje'
+    }
+  };
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.scenario-btn').forEach(button => button.classList.remove('active'));
+      btn.classList.add('active');
+      const scenario = scenarios[btn.dataset.scenario];
+      document.getElementById('ovBadge').textContent = scenario.badge;
+      document.getElementById('ovBadge').style.background = scenario.badgeBg;
+      document.getElementById('ovBadge').style.color = scenario.color;
+      document.getElementById('ovNet').textContent = scenario.net;
+      document.getElementById('ovNet').style.color = scenario.color;
+      document.getElementById('overlayCard').style.borderColor = scenario.border;
+      document.getElementById('ovLabel').textContent = scenario.label;
+      document.getElementById('ovFare').textContent = scenario.fare;
+      document.getElementById('ovKm').textContent = scenario.km;
+      document.getElementById('ovMin').textContent = scenario.min;
+      document.getElementById('ovMargin').textContent = scenario.margin;
+    });
+  });
+
+  function formatCRC(num) {
+    const sign = num < 0 ? '-' : '';
+    return sign + '₡' + Math.abs(Math.round(num)).toLocaleString('en-US');
+  }
+
+  function updateCalc() {
+    const fare = parseFloat(document.getElementById('calcFare').value) || 0;
+    const km = parseFloat(document.getElementById('calcKm').value) || 0;
+    const min = parseFloat(document.getElementById('calcMin').value) || 1;
+    const costPerKm = parseFloat(document.getElementById('calcVehicle').value) || 130;
+
+    const cost = km * costPerKm;
+    const net = fare - cost;
+    const margin = fare > 0 ? Math.round((net / fare) * 100) : 0;
+    const perHour = (net / min) * 60;
+
+    const tag = document.getElementById('calcTag');
+    const netValue = document.getElementById('calcNet');
+    if (net <= 0) {
+      tag.textContent = 'Pérdida neta';
+      tag.style.background = 'rgba(233,69,96,0.2)';
+      tag.style.color = '#e94560';
+      netValue.style.color = '#e94560';
+    } else if (margin < 30) {
+      tag.textContent = 'Margen bajo';
+      tag.style.background = 'rgba(245,158,11,0.2)';
+      tag.style.color = '#f59e0b';
+      netValue.style.color = '#f59e0b';
+    } else {
+      tag.textContent = 'Rentable';
+      tag.style.background = 'rgba(100,255,218,0.15)';
+      tag.style.color = '#64ffda';
+      netValue.style.color = '#64ffda';
+    }
+
+    netValue.textContent = formatCRC(net);
+    document.getElementById('calcCost').textContent = formatCRC(cost);
+    document.getElementById('calcMargin').textContent = margin + '%';
+    document.getElementById('calcHour').textContent = formatCRC(perHour);
+  }
+
+  ['calcFare', 'calcKm', 'calcMin', 'calcVehicle'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateCalc);
+  });
+  document.getElementById('calcVehicle').addEventListener('change', updateCalc);
+  updateCalc();
 </script>
 
 </body>
